@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Uditya Kumar Mishra | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: "Poppins", sans-serif;
+        background: #0b1120;
+        color: #f5f7fa;
+        line-height: 1.6;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    /* NAVBAR */
+
+    header {
+        width: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        background: rgba(11, 17, 32, 0.90);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    nav {
+        max-width: 1150px;
+        margin: auto;
+        padding: 18px 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        font-size: 23px;
+        font-weight: 700;
+        color: #64d8ff;
+    }
+
+    .logo span {
+        color: white;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 28px;
+        list-style: none;
+    }
+
+    .nav-links a {
+        color: #d7dce5;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+        color: #64d8ff;
+    }
+
+    /* HERO */
+
+    .hero {
+        min-height: 100vh;
+        max-width: 1150px;
+        margin: auto;
+        padding: 140px 25px 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 50px;
+    }
+
+    .hero-text {
+        flex: 1;
+    }
+
+    .small-text {
+        color: #64d8ff;
+        font-size: 15px;
+        margin-bottom: 10px;
+    }
+
+    .hero h1 {
+        font-size: clamp(40px, 7vw, 72px);
+        line-height: 1.1;
+        margin-bottom: 15px;
+    }
+
+    .hero h1 span {
+        color: #64d8ff;
+    }
+
+    .hero h2 {
+        font-size: clamp(20px, 3vw, 28px);
+        font-weight: 500;
+        color: #cbd5e1;
+        margin-bottom: 20px;
+    }
+
+    .hero p {
+        max-width: 650px;
+        color: #aeb8c7;
+        margin-bottom: 28px;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        padding: 12px 24px;
+        border-radius: 8px;
+        border: 1px solid #64d8ff;
+        font-weight: 600;
+        transition: 0.3s;
+        display: inline-block;
+    }
+
+    .btn-primary {
+        background: #64d8ff;
+        color: #07111f;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(100,216,255,0.25);
+    }
+
+    .btn-outline {
+        color: #64d8ff;
+    }
+
+    .btn-outline:hover {
+        background: #64d8ff;
+        color: #07111f;
+    }
+
+    /* PROFILE IMAGE */
+
+    .hero-image {
+        flex: 0 0 320px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .profile-ring {
+        width: 290px;
+        height: 290px;
+        padding: 6px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #64d8ff, #667eea);
+        box-shadow: 0 0 50px rgba(100,216,255,0.18);
+    }
+
+    .profile-ring img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 5px solid #0b1120;
+    }
+
+    /* GENERAL SECTION */
+
+    section {
+        max-width: 1100px;
+        margin: auto;
+        padding: 90px 25px;
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+        font-size: 35px;
+        margin-bottom: 8px;
+    }
+
+    .section-title span {
+        color: #64d8ff;
+    }
+
+    .section-title p {
+        color: #8f9bad;
+        font-size: 14px;
+    }
+
+    /* ABOUT */
+
+    .about-box {
+        background: #111a2e;
+        border: 1px solid rgba(255,255,255,0.07);
+        border-radius: 18px;
+        padding: 35px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+    .about-item {
+        padding: 15px;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .about-item strong {
+        display: block;
+        color: #64d8ff;
+        margin-bottom: 4px;
+    }
+
+    .about-item p {
+        color: #c4ccd8;
+    }
+
+    /* SKILLS */
+
+    .skills {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+    }
+
+    .skill {
+        background: #111a2e;
+        padding: 25px 15px;
+        text-align: center;
+        border-radius: 15px;
+        border: 1px solid rgba(255,255,255,0.07);
+        transition: 0.3s;
+    }
+
+    .skill:hover {
+        transform: translateY(-6px);
+        border-color: #64d8ff;
+    }
+
+    .skill i {
+        font-size: 30px;
+        color: #64d8ff;
+        margin-bottom: 12px;
+    }
+
+    .skill h3 {
+        font-size: 16px;
+    }
+
+    /* EDUCATION */
+
+    .education {
+        display: grid;
+        gap: 20px;
+    }
+
+    .education-card {
+        background: #111a2e;
+        border-left: 4px solid #64d8ff;
+        padding: 25px;
+        border-radius: 12px;
+        transition: 0.3s;
+    }
+
+    .education-card:hover {
+        transform: translateX(5px);
+    }
+
+    .education-card h3 {
+        color: #64d8ff;
+        font-size: 18px;
+        margin-bottom: 7px;
+    }
+
+    .education-card p {
+        color: #b8c1cf;
+        font-size: 14px;
+        margin: 3px 0;
+    }
+
+    /* CONTACT */
+
+    .contact-box {
+        text-align: center;
+        background: #111a2e;
+        padding: 45px 25px;
+        border-radius: 20px;
+        border: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .contact-box h2 {
+        font-size: 30px;
+        margin-bottom: 10px;
+    }
+
+    .contact-box p {
+        color: #aeb8c7;
+        margin-bottom: 8px;
+    }
+
+    .socials {
+        margin-top: 25px;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 13px;
+    }
+
+    .socials a {
+        width: 43px;
+        height: 43px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+        border: 1px solid #344155;
+        color: #cbd5e1;
+        transition: 0.3s;
+    }
+
+    .socials a:hover {
+        color: #07111f;
+        background: #64d8ff;
+        border-color: #64d8ff;
+        transform: translateY(-4px);
+    }
+
+ 
+
+    footer {
+        text-align: center;
+        padding: 25px;
+        color: #718096;
+        font-size: 13px;
+        border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+  
+
+    @media (max-width: 850px) {
+
+        .nav-links {
+            gap: 15px;
+        }
+
+        .hero {
+            flex-direction: column-reverse;
+            text-align: center;
+            padding-top: 130px;
+        }
+
+        .hero p {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .buttons {
+            justify-content: center;
+        }
+
+        .skills {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+   
+
+    @media (max-width: 600px) {
+
+        nav {
+            padding: 15px 18px;
+        }
+
+        .logo {
+            font-size: 19px;
+        }
+
+        .nav-links {
+            display: none;
+        }
+
+        .hero {
+            padding: 120px 18px 60px;
+        }
+
+        .profile-ring {
+            width: 220px;
+            height: 220px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+        }
+
+        section {
+            padding: 65px 18px;
+        }
+
+        .section-title h2 {
+            font-size: 28px;
+        }
+
+        .about-box {
+            grid-template-columns: 1fr;
+            padding: 20px;
+        }
+
+        .skills {
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .skill {
+            padding: 20px 10px;
+        }
+
+        .education-card {
+            padding: 20px;
+        }
+
+        .contact-box {
+            padding: 35px 18px;
+        }
+    }
+
+    /* VERY SMALL PHONES */
+
+    @media (max-width: 380px) {
+
+        .skills {
+            grid-template-columns: 1fr;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+        }
+
+        .profile-ring {
+            width: 190px;
+            height: 190px;
+        }
+
+        .btn {
+            width: 100%;
+            text-align: center;
+        }
+    }
+
+</style>
+
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+    <nav>
+        <a href="#home" class="logo">
+            U<span>ditya.</span>
+        </a>
+
+
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+
+</header>
+
+<!-- HERO -->
+
+<main>
+
+<section class="hero" id="home">
+
+<div class="hero-text">
+
+    <p class="small-text">Hello, I'm</p>
+
+    <h1>
+        Uditya Kumar<br>
+        <span>Mishra</span>
+    </h1>
+
+    <h2>
+        Computer Science Engineering Student
+    </h2>
+
+    <p>
+        I am a B.Tech Computer Science student at
+        Sagar Institute of Science, Technology and Research,
+        Bhopal. I enjoy learning programming, web development
+        and building practical projects.
+    </p>
+
+    <div class="buttons">
+
+        <a href="#contact" class="btn btn-primary">
+            Hire Me
+        </a>
+
+        <a href="#about" class="btn btn-outline">
+            About Me
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="hero-image">
+
+    <div class="profile-ring">
+
+        <img src="mishra.jpg.jpg"
+             alt="Uditya Kumar Mishra">
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="section-title">
+    <h2>About <span>Me</span></h2>
+    <p>A little information about me</p>
+</div>
+
+<div class="about-box">
+
+    <div class="about-item">
+        <strong>Name</strong>
+        <p>Uditya Kumar Mishra</p>
+    </div>
+
+    <div class="about-item">
+        <strong>From</strong>
+        <p>Chhapra, Bihar</p>
+    </div>
+
+    <div class="about-item">
+        <strong>College</strong>
+        <p>Sagar Institute of Science, Technology and Research, Bhopal</p>
+    </div>
+
+    <div class="about-item">
+        <strong>Course</strong>
+        <p>B.Tech - Computer Science & Engineering</p>
+    </div>
+
+    <div class="about-item">
+        <strong>Languages</strong>
+        <p>Hindi, English</p>
+    </div>
+
+    <div class="about-item">
+        <strong>Nationality</strong>
+        <p>Indian</p>
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+
+<div class="section-title">
+    <h2>My <span>Skills</span></h2>
+    <p>Technologies I am learning and working with</p>
+</div>
+
+<div class="skills">
+
+    <div class="skill">
+        <i class="fa-brands fa-html5"></i>
+        <h3>HTML</h3>
+    </div>
+
+    <div class="skill">
+        <i class="fa-brands fa-css3-alt"></i>
+        <h3>CSS</h3>
+    </div>
+
+    <div class="skill">
+        <i class="fa-brands fa-js"></i>
+        <h3>JavaScript</h3>
+    </div>
+
+    <div class="skill">
+        <i class="fa-brands fa-java"></i>
+        <h3>Java</h3>
+    </div>
+
+    <div class="skill">
+        <i class="fa-solid fa-code"></i>
+        <h3>C++</h3>
+    </div>
+
+    <div class="skill">
+        <i class="fa-brands fa-github"></i>
+        <h3>GitHub</h3>
+    </div>
+
+    <div class="skill">
+        <i class="fa-solid fa-database"></i>
+        <h3>SQL</h3>
+    </div>
+
+    <div class="skill">
+        <i class="fa-solid fa-laptop-code"></i>
+        <h3>Web Development</h3>
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+<div class="section-title">
+    <h2>My <span>Education</span></h2>
+    <p>My academic background</p>
+</div>
+
+<div class="education">
+
+    <div class="education-card">
+
+        <h3>B.Tech - Computer Science & Engineering</h3>
+
+        <p>
+            <strong>
+                Sagar Institute of Science, Technology and Research
+            </strong>
+        </p>
+
+        <p>RGPV University</p>
+
+        <p>Currently Pursuing</p>
+
+    </div>
+
+
+    <div class="education-card">
+
+        <h3>Class 12th</h3>
+
+        <p>
+            <strong>Army Public School, Jodhpur, Rajasthan</strong>
+        </p>
+
+        <p>Board: CBSE</p>
+
+        <p>Passing Year: 2024</p>
+
+        <p>Percentage: 70.5%</p>
+
+    </div>
+
+
+    <div class="education-card">
+
+        <h3>Class 10th</h3>
+
+        <p>
+            <strong>Army Public School, Jodhpur, Rajasthan</strong>
+        </p>
+
+        <p>Board: CBSE</p>
+
+        <p>Passing Year: 2022</p>
+
+        <p>Percentage: 60%</p>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="section-title">
+    <h2>Contact <span>Me</span></h2>
+    <p>Let's connect and build something together</p>
+</div>
+
+<div class="contact-box">
+
+    <h2>Get In Touch</h2>
+
+    <p>
+        <i class="fa-solid fa-envelope"></i>
+        udityakumar35@gmail.com
+    </p>
+
+    <p>
+        <i class="fa-solid fa-phone"></i>
+        7732987785
+    </p>
+
+    <div class="socials">
+
+        <a href="https://www.instagram.com/mishra_uditya_0104/"
+           target="_blank"
+           aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+
+        <a href="#"
+           aria-label="Facebook">
+            <i class="fa-brands fa-facebook"></i>
+        </a>
+
+        <a href="www.linkedin.com/in/uditya-kumar-mishra"
+           aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+
+        <a href="#"
+           aria-label="GitHub">
+            <i class="fa-brands fa-github"></i>
+        </a>
+
+        <a href="#"
+           aria-label="Twitter">
+            <i class="fa-brands fa-x-twitter"></i>
+        </a>
+
+        <a href="https://youtube.com/@uditya7732"
+           target="_blank"
+           aria-label="YouTube">
+            <i class="fa-brands fa-youtube"></i>
+        </a>
+
+    </div>
+
+    <br>
+
+    <a href="mailto:udityakumar35@gmail.com"
+       class="btn btn-primary">
+        <i class="fa-solid fa-paper-plane"></i>
+        Contact Me
+    </a>
+
+</div>
+
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+
+<p>
+    © 2026 Uditya Kumar Mishra. All Rights Reserved.
+</p>
+
+
+</footer>
+
+</body>
+</html>

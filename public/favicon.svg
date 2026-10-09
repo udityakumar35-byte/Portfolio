@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="8" fill="#090a0d"/>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" stroke="#ff542e" stroke-opacity="0.4"/>
+  <text x="16" y="21" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="14" fill="#ffffff" text-anchor="middle" letter-spacing="1">UK</text>
+  <circle cx="24" cy="9" r="2.5" fill="#ff542e"/>
+</svg>
