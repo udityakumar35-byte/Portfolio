@@ -15,11 +15,31 @@ export default {
           border: 'rgba(255, 255, 255, 0.08)',
           card: '#0f1117'
         },
+        primary: {
+          DEFAULT: '#ff542e',
+          foreground: '#ffffff',
+        },
+        secondary: {
+          DEFAULT: '#161922',
+          foreground: '#f4f4f6',
+        },
+        destructive: {
+          DEFAULT: '#ef4444',
+          foreground: '#ffffff',
+        },
+        muted: {
+          DEFAULT: '#1a1d26',
+          foreground: '#8e93a0',
+        },
+        border: 'rgba(255, 255, 255, 0.08)',
+        input: 'rgba(255, 255, 255, 0.12)',
+        ring: '#ff542e',
         accent: {
           DEFAULT: '#ff542e', // Sophisticated editorial terracotta / vermilion accent
           hover: '#ff6b47',
           light: '#ff8a6e',
-          glow: 'rgba(255, 84, 46, 0.15)'
+          glow: 'rgba(255, 84, 46, 0.15)',
+          foreground: '#ffffff',
         },
         editorial: {
           light: '#f4f4f6',

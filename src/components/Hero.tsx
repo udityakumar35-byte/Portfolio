@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Code2, Sparkles } from 'lucide-react';
 import { personalInfo } from '../data/personal';
+import { LiquidButton } from '@/components/ui/liquid-glass-button';
 
 export const Hero: React.FC = () => {
   const scrollTo = (id: string) => {
@@ -116,20 +117,25 @@ export const Hero: React.FC = () => {
             transition={{ duration: 0.8, delay: 0.5 }}
             className="flex flex-wrap items-center gap-4 pt-2"
           >
-            <button
+            <LiquidButton
               onClick={() => scrollTo('projects')}
-              className="group relative inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-white text-background font-semibold text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 hover:bg-accent hover:text-white hover:shadow-xl hover:shadow-accent/20 active:scale-95"
+              size="lg"
+              className="group rounded-full px-7 py-3.5 bg-accent/90 text-white font-semibold text-xs sm:text-sm tracking-wider uppercase border border-accent/40 shadow-lg shadow-accent/25 hover:bg-accent hover:scale-105 transition-all duration-300"
             >
-              <span>View Projects</span>
-              <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-            </button>
+              <span className="flex items-center gap-2.5">
+                <span>View Projects</span>
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+              </span>
+            </LiquidButton>
 
-            <button
+            <LiquidButton
               onClick={() => scrollTo('contact')}
-              className="inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-surface/90 hover:bg-surface-hover text-white border border-editorial-border font-medium text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 hover:border-white/20 active:scale-95"
+              variant="outline"
+              size="lg"
+              className="rounded-full px-7 py-3.5 bg-surface/80 hover:bg-surface-hover text-white border border-editorial-border font-medium text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 hover:border-white/20"
             >
               <span>Contact Me</span>
-            </button>
+            </LiquidButton>
           </motion.div>
 
           {/* Mini Tech Tokens Bar */}
