@@ -13,6 +13,7 @@ export const Contact: React.FC = () => {
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [submitError, setSubmitError] = useState('');
 
   const validate = () => {
     const newErrors: { [key: string]: string } = {};
@@ -33,20 +34,47 @@ export const Contact: React.FC = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
 
     setIsSubmitting(true);
     setSubmitStatus('idle');
+    setSubmitError('');
 
-    // Simulate sending message with mailto fallback option
-    setTimeout(() => {
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: '2fc6e9cf-d134-4e89-93bc-1a1bf19e7a1f',
+          subject: `New Portfolio Message from ${formData.name.trim()}`,
+          from_name: 'Portfolio Contact Form',
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          message: formData.message.trim(),
+        }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        setSubmitStatus('success');
+        setFormData({ name: '', email: '', message: '' });
+        setTimeout(() => setSubmitStatus('idle'), 6000);
+      } else {
+        setSubmitStatus('error');
+        setSubmitError(data.message || 'Unable to send message right now. Please try again.');
+      }
+    } catch {
+      setSubmitStatus('error');
+      setSubmitError('Network error. Please check your connection or email directly.');
+    } finally {
       setIsSubmitting(false);
-      setSubmitStatus('success');
-      setFormData({ name: '', email: '', message: '' });
-      setTimeout(() => setSubmitStatus('idle'), 6000);
-    }, 900);
+    }
   };
 
   return (
@@ -177,6 +205,17 @@ export const Contact: React.FC = () => {
                   <span>
                     Thank you! Your message has been received. I will get back to you as soon as possible.
                   </span>
+                </motion.div>
+              )}
+
+              {submitStatus === 'error' && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="mb-6 p-4 rounded-xl bg-red-950/40 border border-red-500/30 flex items-center gap-3 text-red-400 text-sm"
+                >
+                  <AlertCircle className="w-5 h-5 shrink-0" />
+                  <span>{submitError}</span>
                 </motion.div>
               )}
 
